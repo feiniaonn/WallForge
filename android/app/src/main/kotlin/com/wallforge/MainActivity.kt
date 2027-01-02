@@ -433,6 +433,12 @@ class MainActivity : FlutterActivity(), EventChannel.StreamHandler {
                         } else null
                         withSteamAccount { it.subscription(id, desired) }
                     }
+                    "workshopSubscriptionStatuses" -> {
+                        val ids = call.argument<List<String>>("ids").orEmpty()
+                            .mapNotNull { it.toLongOrNull() }.filter { it > 0 }.distinct().take(100)
+                        if (ids.isEmpty()) emptyMap<String, Boolean>()
+                        else withSteamAccount { it.subscriptionStatuses(ids) }
+                    }
                     in workshopQueries -> {
                         val id = call.argument<Int>("requestId") ?: throw UserFailure("工坊请求无效")
                         queries[id] = coroutineContext.job

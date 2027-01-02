@@ -321,7 +321,7 @@ internal object AppLog {
             "layoutGet" -> Event.LOAD_LAYOUT
             "workshopQuery" -> Event.STEAM_QUERY
             "workshopSubscriptions" -> Event.SUBSCRIPTIONS
-            "workshopSubscription" -> Event.SUBSCRIPTION_STATUS
+            "workshopSubscription", "workshopSubscriptionStatuses" -> Event.SUBSCRIPTION_STATUS
             "setWorkshopSubscription" -> if ((call.arguments as? Map<*, *>)?.get("subscribed") == false)
                 Event.UNSUBSCRIBE else Event.SUBSCRIBE
             "logout" -> Event.LOGOUT
