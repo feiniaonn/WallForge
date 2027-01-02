@@ -15,6 +15,7 @@ import 'movie_page.dart';
 import 'theme.dart';
 import 'scene_wallpaper_sheet.dart';
 import 'subscription_button.dart';
+import 'steam_workshop_button.dart';
 import 'workshop_rating_summary.dart';
 import 'video_cover.dart';
 import 'web_wallpaper_sheet.dart';
@@ -343,6 +344,7 @@ class _DetailsState extends State<Details> {
           Wrap(
             spacing: 7,
             runSpacing: 7,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               for (final t in item.tags.toSet())
                 if (t != 'Wallpaper')
@@ -362,6 +364,7 @@ class _DetailsState extends State<Details> {
                       ),
                     ),
                   ),
+              SteamWorkshopButton(itemId: item.id),
             ],
           ),
           FutureBuilder<WorkshopRating?>(

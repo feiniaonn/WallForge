@@ -566,6 +566,18 @@ class MainActivity : FlutterActivity(), EventChannel.StreamHandler {
                         }
                         Unit
                     }
+                    "openWorkshopPage" -> {
+                        val id = call.argument<String>("id").orEmpty()
+                        if (!VideoLibrary.validId(id)) throw UserFailure("作品 ID 无效")
+                        val uri = Uri.parse("https://steamcommunity.com/sharedfiles/filedetails/?id=$id")
+                        val view = Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        try {
+                            startActivity(view)
+                        } catch (_: ActivityNotFoundException) {
+                            throw UserFailure("手机上没有可用的浏览器")
+                        }
+                        Unit
+                    }
                     "playExternal" -> {
                         val path = call.argument<String>("path") ?: throw UserFailure("视频路径无效")
                         val (uri, mime) = withContext(Dispatchers.IO) { VideoLibrary(app).share(app, path) }
